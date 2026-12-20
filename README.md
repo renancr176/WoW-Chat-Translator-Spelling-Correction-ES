@@ -76,6 +76,7 @@ Requires **Chat-Translator** and its Spanish pack (**ChatTranslator_esES**).
 
 | Typed | Chat-Translator only | With both addons |
 |---|---|---|
+| kiero ir a la mazmorra | kiero go to the dungeon | I want to go to the dungeon |
 | ¿kieres venir? | ¿kieres come? | Do you want to come? |
 | tenemos q matar al jefe | we have that kill to the boss | we have to kill the boss |
 | estoy jugando de healer | I'm playing of healer | I'm playing as a healer |

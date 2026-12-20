@@ -7,3 +7,6 @@ tools/logo_preview.png
 
 __pycache__/
 *.pyc
+
+# logo original do Chat-Translator (All Rights Reserved): não redistribuir
+/logo.png
