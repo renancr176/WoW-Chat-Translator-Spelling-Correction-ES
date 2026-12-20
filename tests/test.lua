@@ -126,6 +126,55 @@ check("dot him", "en", "es", { "DoT" }, { "puntear" })
 check("kick the caster", "en", "es", { "interrumpe" })
 check("keystone +10", "en", "es", { "piedra angular" })
 
+-- revisión del español traducido del inglés: resultado exacto
+local function exact(text, want)
+  local out = Engine.Translate(text, "en", "es")
+  local good = out == want
+  if good then pass = pass + 1 else fail = fail + 1 end
+  print(string.format("%s %-36s -> %s%s", good and "ok  " or "FALLO", text, out, good and "" or ("   (esperado: " .. want .. ")")))
+end
+print("\n== Inglés -> español: revisión gramatical ==")
+exact("he has two swords", "él tiene dos espadas")
+exact("the mobs are very strong", "los bichos están muy fuertes")
+exact("my friend are waiting for me", "mis amigos están esperándome")
+exact("the guild is good", "la hermandad está buena")
+exact("the quests are easy", "las misiones están fáciles")
+exact("my sword is broken", "mi espada está rota")
+exact("our raid is ready", "nuestra banda está lista")
+exact("she is very tired", "ella está muy cansada")
+exact("they are very tired", "están muy cansados")
+exact("you should not stand in the fire", "no deberías quedarte en el fuego")
+exact("do you want to join our group?", "¿quieres unirte a nuestro grupo?")
+exact("I want to join your guild", "Quiero unirme a tu hermandad")
+exact("they will invite you later", "van a invitarte luego")
+exact("we are going to kill the boss now", "vamos a matar al jefe ahora")
+exact("I don't know where the vendor is", "No sé dónde está el vendedor")
+exact("where is the flight master?", "¿dónde está el maestro de vuelo?")
+exact("thanks for the help!", "¡gracias por la ayuda!")
+-- y lo que ya está bien queda igual
+exact("I need a healer for the dungeon", "Necesito un sanador para la mazmorra")
+exact("I have three potions", "Tengo tres pociones")
+exact("the boss is dead", "el jefe está muerto")
+exact("the tank died again", "el tanque murió otra vez")
+
+-- español correcto: la revisión no puede tocarlo
+local R, untouched = mine.Revision, 0
+local goodEs = {
+  "mis bolsas están llenas", "no la encuentro", "te la vendo", "si la compras", "tu mandas", "estas loco",
+  "debería unirse", "dejar caer tu teléfono", "unirse al grupo", "el agua está fría", "¿estás listo?",
+  "¡gracias!", "tres personas", "es buenos días aquí", "hazlo tú mismo", "qué hacer tú",
+}
+for _, s in ipairs(goodEs) do
+  local o = R.Apply(s, D, ChatTranslator.Utf8)
+  if o ~= s then print("tocó  " .. s .. " -> " .. o) else untouched = untouched + 1 end
+end
+ok(untouched == #goodEs, "ninguna de las " .. #goodEs .. " frases correctas cambió")
+
+-- apagando solo la revisión
+mine.DB().revision = false
+exact("he has two swords", "él tiene dos espada")
+mine.DB().revision = true
+
 print("\n== Sin cambios donde no hay error ==")
 same("quiero ir a la mazmorra")
 same("no te preocupes")

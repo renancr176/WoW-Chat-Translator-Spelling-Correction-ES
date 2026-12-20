@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.2.0
+
+**English**
+- New: grammar review of the Spanish you read when another player writes in English (English → Spanish). It uses the gender and plural tables of the Chat-Translator es pack:
+  - agreement: "dos espada" → "dos espadas", "los bichos están muy fuerte" → "fuertes", "mi espada está roto" → "rota", "mi amigo están" → "mis amigos están"
+  - word order: "deberías no quedarse" → "no deberías quedarte", "dónde el vendedor está" → "dónde está el vendedor"
+  - "unirse nuestro grupo" → "unirte a nuestro grupo", "matar el jefe" → "matar al jefe", "van a invitación tú" → "van a invitarte", "el el" → "el"
+  - opening question and exclamation marks: "estás listo?" → "¿estás listo?"
+- Checked on 19,770 English sentences (342 translations changed, all reviewed) and on 8,169 correct Spanish sentences (no change).
+- Commands: `/ctes revision` turns the review on/off; `/ctes en <sentence>` shows the translation and what was changed.
+
+**Español**
+- Nuevo: revisión gramatical del español que lees cuando otro jugador escribe en inglés (inglés → español). Usa las tablas de género y plural del paquete es de Chat-Translator:
+  - concordancia: "dos espada" → "dos espadas", "los bichos están muy fuerte" → "fuertes", "mi espada está roto" → "rota", "mi amigo están" → "mis amigos están"
+  - orden de las palabras: "deberías no quedarse" → "no deberías quedarte", "dónde el vendedor está" → "dónde está el vendedor"
+  - "unirse nuestro grupo" → "unirte a nuestro grupo", "matar el jefe" → "matar al jefe", "van a invitación tú" → "van a invitarte", "el el" → "el"
+  - signos de apertura: "estás listo?" → "¿estás listo?"
+- Comprobado en 19.770 frases en inglés (342 traducciones cambiadas, todas revisadas) y en 8.169 frases en español correcto (ningún cambio).
+- Comandos: `/ctes revision` activa/desactiva la revisión; `/ctes en <frase>` muestra la traducción y lo que cambió.
+
 ## 0.1.1
 
 **English**

@@ -57,9 +57,26 @@ How it works:
 
 About 40 acronyms get an explanation (HC, GS, CR, BiS, LFR, BG, WQ, AoE, CC, BL, KOS, RIO, PUG, OT, MS/OS, proc, wipe, carry, boost, gank, alt…). You can turn this off with `/ctes siglas`.
 
+**Spanish grammar review.** Chat-Translator translates word by word, so the Spanish you read often has wrong agreement or word order. The addon reviews it, using the gender and plural tables of the Chat-Translator es pack:
+
+| English | Before | After |
+|---|---|---|
+| he has two swords | él tiene dos espada | él tiene dos espadas |
+| the mobs are very strong | los bichos están muy fuerte | los bichos están muy fuertes |
+| my friend are waiting for me | mi amigo están esperándome | mis amigos están esperándome |
+| my sword is broken | mi espada está roto | mi espada está rota |
+| you should not stand in the fire | deberías no quedarse en el fuego | no deberías quedarte en el fuego |
+| do you want to join our group? | quieres unirse nuestro grupo? | ¿quieres unirte a nuestro grupo? |
+| they will invite you later | van a invitación tú luego | van a invitarte luego |
+| we are going to kill the boss now | vamos a matar el jefe ahora | vamos a matar al jefe ahora |
+| I don't know where the vendor is | No sé dónde el vendedor está | No sé dónde está el vendedor |
+
+Turn it off with `/ctes revision`.
+
 ## Reliability
 
-- **59 tests**, including sentences that must come out exactly as they did without the addon, and a check that no entry repeats one Chat-Translator already has.
+- **82 tests**, including sentences that must come out exactly as they did without the addon, and a check that no entry repeats one Chat-Translator already has.
+- **Grammar review:** of 19,770 English sentences from the Chat-Translator packs, 342 translations were changed (161 only by adding ¿ or ¡), all reviewed. Of 8,169 correct Spanish sentences in the es pack, none was changed.
 - **Stress test:** 2,000 random typos in common chat words, run with 3 different seeds. About **91% fixed correctly, 1–2% fixed to a different word, 7% left as typed**.
 - **Chat corpus:** of 54 chat sentences that were not used to write the rules, 25 changed, all for the better, and none got worse.
 - If something fails in game, the addon turns itself off for the session and chat keeps the original translation. `/ctes off` removes every dictionary change.
@@ -90,6 +107,8 @@ Requires **Chat-Translator** and its Spanish pack (**ChatTranslator_esES**).
 | `/ctes on` / `/ctes off` | turns the corrector on / off |
 | `/ctes siglas` | explain game acronyms on/off |
 | `/ctes prueba <Spanish sentence>` | shows the corrections and the translation |
+| `/ctes revision` | review of the Spanish translated from English on/off |
+| `/ctes en <English sentence>` | shows the Spanish translation and what the review changed |
 
 ## For developers
 
@@ -100,6 +119,7 @@ The addon wraps `ChatTranslator.Engine.Translate` at runtime and adds entries to
 - `Data/Corrections.lua`: hand-written corrections and context rules
 - `Data/Espanol.lua`: game verbs and phrases (es → en)
 - `Data/Siglas.lua`: acronyms and slang (en → es)
+- `Revision.lua`: grammar review of the Spanish translated from English
 - `Core.lua`: the wrapper and the `/ctes` command
 
 Tests (Lua 5.1 through [lupa](https://pypi.org/project/lupa/): `pip install lupa`):
@@ -128,12 +148,13 @@ Os exemplos estão nas [tabelas da seção em inglês](#what-it-does). Resumo:
 - **Verbos do jogo:** kickear, pulear, hilear, ressear e outros, com as formas conjugadas.
 - **Inglês:** corrige o "a" pessoal do espanhol ("kill to the boss" → "kill the boss") e "play of" → "play as".
 - **Siglas para quem lê em espanhol:** cerca de 40 siglas ganham explicação ("HC" → "HC (heroico)"). Desliga com `/ctes siglas`.
+- **Revisão do espanhol que chega do inglês:** concordância ("dos espada" → "dos espadas", "los bichos están muy fuerte" → "fuertes"), ordem ("deberías no" → "no deberías", "dónde el vendedor está" → "dónde está el vendedor"), "unirse nuestro grupo" → "unirte a nuestro grupo", "matar el jefe" → "matar al jefe", "van a invitación tú" → "van a invitarte" e os sinais ¿ ¡. Desliga com `/ctes revision`.
 
-**Confiabilidade:** 59 testes. No teste de estresse, cerca de 91% dos erros de digitação são corrigidos certo, 1–2% viram outra palavra e 7% ficam como foram digitados. Em 54 frases de chat que não foram usadas para criar as regras, 25 mudaram, todas para melhor, e nenhuma piorou.
+**Confiabilidade:** 82 testes. A revisão mudou 342 de 19.770 traduções do inglês (161 só com ¿ ou ¡) e nenhuma de 8.169 frases em espanhol correto. No teste de estresse, cerca de 91% dos erros de digitação são corrigidos certo, 1–2% viram outra palavra e 7% ficam como foram digitados. Em 54 frases de chat que não foram usadas para criar as regras, 25 mudaram, todas para melhor, e nenhuma piorou.
 
 **Instalação:** precisa do **Chat-Translator** e do pacote **ChatTranslator_esES**. Pelo app do CurseForge, ou copiando a pasta `Chat-Translator-Spelling-Correction-ES` para `World of Warcraft\<versão>\Interface\AddOns\`. Funciona melhor junto com o **Chat-Translator - Output Grammar Correction**.
 
-**Comandos:** `/ctes`, `/ctes on` / `/ctes off`, `/ctes siglas`, `/ctes prueba <frase em espanhol>`.
+**Comandos:** `/ctes`, `/ctes on` / `/ctes off`, `/ctes siglas`, `/ctes prueba <frase em espanhol>`, `/ctes revision`, `/ctes en <frase em inglês>`.
 
 ---
 
@@ -150,12 +171,14 @@ Chat-Translator traduce sin conexión, con un diccionario. Una palabra escrita c
 - **Verbos del juego** que faltan en el diccionario: kickear, pulear, hilear, ressear, rushear, trollear, afkear, dispelear, tauntear, estunear, también conjugados ("kickeamos", "puleaste").
 - **Arreglos del inglés:** la "a" personal ("matar al jefe" → "kill the boss", no "kill to the boss") y "jugar de" → "play as".
 - **Siglas para quien lee en español:** unas 40 siglas llevan explicación ("HC" → "HC (heroico)", "wipe" → "wipe (murió todo el grupo)", "vault" → "Gran Cámara"). Se desactiva con `/ctes siglas`.
+- **Revisión del español que llega del inglés:** concordancia ("dos espada" → "dos espadas", "mi espada está roto" → "rota", "mi amigo están" → "mis amigos están"), orden ("deberías no" → "no deberías", "dónde el vendedor está" → "dónde está el vendedor"), "unirse nuestro grupo" → "unirte a nuestro grupo", "matar el jefe" → "matar al jefe", "van a invitación tú" → "van a invitarte" y los signos ¿ ¡. Se desactiva con `/ctes revision`.
 
 Ejemplos con la traducción real antes y después en las [tablas de la sección en inglés](#what-it-does).
 
 ### Fiabilidad
 
-- **59 pruebas**, incluidas frases que deben salir igual que sin el addon.
+- **82 pruebas**, incluidas frases que deben salir igual que sin el addon.
+- **Revisión:** de 19.770 frases en inglés de los paquetes de Chat-Translator cambió 342 traducciones (161 solo con ¿ o ¡), todas revisadas; de 8.169 frases en español correcto del paquete, ninguna.
 - **Prueba de estrés:** 2.000 errores de tecleo aleatorios. Cerca del **91 % se corrige bien, el 1–2 % se cambia por otra palabra y el 7 % queda como se escribió**.
 - **Corpus de chat:** de 54 frases que no se usaron para escribir las reglas, cambiaron 25, todas a mejor, y ninguna empeoró.
 - Si algo falla en el juego, el addon se desactiva durante la sesión y el chat sigue con la traducción original.
@@ -177,3 +200,5 @@ Funciona mejor junto con **Chat-Translator - Output Grammar Correction**, que co
 | `/ctes on` / `/ctes off` | activa / desactiva el corrector |
 | `/ctes siglas` | activa/desactiva la explicación de siglas |
 | `/ctes prueba <frase en español>` | muestra las correcciones y la traducción |
+| `/ctes revision` | activa/desactiva la revisión del español traducido del inglés |
+| `/ctes en <frase en inglés>` | muestra la traducción al español y lo que cambió la revisión |

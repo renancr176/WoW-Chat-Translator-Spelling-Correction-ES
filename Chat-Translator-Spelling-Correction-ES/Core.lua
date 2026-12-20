@@ -18,7 +18,7 @@ CT.Engine.SpellESInstalled = true
 local Engine, Utf8, Data, Spell = CT.Engine, CT.Utf8, CT.Data, ns.Spell
 local find, gsub, upper = string.find, string.gsub, string.upper
 
-local DEFAULTS = { enabled = true, siglas = true }
+local DEFAULTS = { enabled = true, siglas = true, revision = true }
 
 local function DB()
   if type(ChatTranslatorSpellESDB) ~= "table" then ChatTranslatorSpellESDB = {} end
@@ -228,6 +228,15 @@ function Engine.Translate(text, fromLang, toLang)
     local D = ensurePack()
     if not D or not DB().enabled then return origTranslate(text, fromLang, toLang) end
     if fromLang == "es" and toLang == "en" then return esToEn(origTranslate, text, D) end
+    if fromLang == "en" and toLang == "es" then
+      local o, s = origTranslate(text, fromLang, toLang)
+      if ns.Revision and DB().revision and type(o) == "string" then
+        local r, used = ns.Revision.Apply(o, D, Utf8)
+        if r ~= o then s.revision, s.beforeRevision, o = used, o, r end
+        s.changed = o ~= text
+      end
+      return o, s
+    end
     return origTranslate(text, fromLang, toLang)
   end)
   if ok then return out, stats end
@@ -266,6 +275,15 @@ local function Slash(msg)
     db.siglas = not db.siglas
     ensurePack()
     Print("explicar siglas " .. onOff(db.siglas))
+  elseif cmd == "revision" or cmd == "revisión" then
+    db.revision = not db.revision
+    Print("revisar el español traducido del inglés " .. onOff(db.revision))
+  elseif cmd == "en" then
+    if rest == "" then Print("uso: /ctes en <frase en inglés>") return end
+    if not Data.Ensure("es") then Print("el paquete ChatTranslator_esES no está cargado.") return end
+    local out, st = Engine.Translate(rest, "en", "es")
+    if st.beforeRevision then Print("antes: " .. st.beforeRevision .. " (" .. table.concat(st.revision, ", ") .. ")") end
+    Print("español: " .. out)
   elseif cmd == "prueba" or cmd == "test" or cmd == "teste" then
     if rest == "" then Print("uso: /ctes prueba <frase en español>") return end
     if not Data.Ensure("es") then Print("el paquete ChatTranslator_esES no está cargado.") return end
@@ -274,10 +292,12 @@ local function Slash(msg)
     Print("corregido: " .. tostring(st.corrected or rest))
     Print("inglés: " .. out)
   else
-    Print("corrector " .. onOff(db.enabled) .. ", explicar siglas " .. onOff(db.siglas))
+    Print("corrector " .. onOff(db.enabled) .. ", explicar siglas " .. onOff(db.siglas) .. ", revisión " .. onOff(db.revision))
     Print("/ctes on | off - activa/desactiva el corrector")
     Print("/ctes siglas - explicar siglas del juego (HC -> HC (heroico))")
     Print("/ctes prueba <frase> - muestra la corrección y la traducción")
+    Print("/ctes revision - revisar el español traducido del inglés (dos espada -> dos espadas)")
+    Print("/ctes en <frase> - traduce del inglés y muestra la revisión")
   end
 end
 
