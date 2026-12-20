@@ -1,0 +1,17 @@
+## Interface: 11509, 16001, 20506, 50504, 120100, 120107
+## Title: Chat-Translator - Corrector ES
+## Notes: Spanish spelling correction (and game slang) for Chat-Translator, applied before translating.
+## Notes-esES: Corrección ortográfica del español (y jerga del juego) para Chat-Translator, antes de traducir.
+## Notes-esMX: Corrección ortográfica del español (y jerga del juego) para Chat-Translator, antes de traducir.
+## Notes-ptBR: Correção ortográfica do espanhol (e gírias do jogo) para o Chat-Translator, antes de traduzir.
+## Version: 0.1.0
+## Dependencies: ChatTranslator
+## SavedVariables: ChatTranslatorSpellESDB
+## IconTexture: Interface\AddOns\Chat-Translator-Spelling-Correction-ES\Media\logo
+
+Spell.lua
+Grammar.lua
+Data\Corrections.lua
+Data\Espanol.lua
+Data\Siglas.lua
+Core.lua
