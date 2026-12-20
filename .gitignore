@@ -10,3 +10,6 @@ __pycache__/
 
 # logo original do Chat-Translator (All Rights Reserved): não redistribuir
 /logo.png
+
+# configurações locais do Claude Code (as skills e o CLAUDE.md vão para o git)
+.claude/settings.local.json

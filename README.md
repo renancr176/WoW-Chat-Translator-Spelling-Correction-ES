@@ -125,6 +125,8 @@ The addon wraps `ChatTranslator.Engine.Translate` at runtime and adds entries to
 Tests (Lua 5.1 through [lupa](https://pypi.org/project/lupa/): `pip install lupa`):
 
 ```
+python tests/runlua.py tests/compat.lua <ChatTranslator folder> .     # compatibility with a Chat-Translator version
+python tests/runlua.py tests/revision.lua <ChatTranslator folder> . limpo|corpus   # en→es review scans
 python tests/runlua.py tests/test.lua <ChatTranslator-0.9.5 folder> . [show]
 python tests/runlua.py tests/stress.lua <ChatTranslator-0.9.5 folder> . x <seed>
 python tests/runlua.py tests/stress.lua <ChatTranslator-0.9.5 folder> . sweep
@@ -132,6 +134,8 @@ python tests/runlua.py tests/corpus.lua <ChatTranslator-0.9.5 folder> .
 ```
 
 Build the .zip for CurseForge: `python build.py` (written to `dist/`). Build the logo: `python tools/make_logo.py`.
+
+Maintaining with [Claude Code](https://claude.com/claude-code): `CLAUDE.md` describes the architecture and rules, and `.claude/skills/` has the steps to update for a new Chat-Translator version (`atualizar-chattranslator`), release a version (`nova-versao`) and adjust rules (`ajustar-regras`).
 
 ---
 
