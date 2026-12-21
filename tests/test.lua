@@ -151,6 +151,8 @@ exact("we are going to kill the boss now", "vamos a matar al jefe ahora")
 exact("I don't know where the vendor is", "No sé dónde está el vendedor")
 exact("where is the flight master?", "¿dónde está el maestro de vuelo?")
 exact("thanks for the help!", "¡gracias por la ayuda!")
+ok(mine.Revision.Apply("gracias por el ayuda", D, ChatTranslator.Utf8) == "gracias por la ayuda", "revisión: el ayuda -> la ayuda")
+ok(mine.Revision.Apply("el agua está fría", D, ChatTranslator.Utf8) == "el agua está fría", "revisión: el agua queda igual")
 -- y lo que ya está bien queda igual
 exact("I need a healer for the dungeon", "Necesito un sanador para la mazmorra")
 exact("I have three potions", "Tengo tres pociones")

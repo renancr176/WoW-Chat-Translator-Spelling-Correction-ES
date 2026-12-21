@@ -4,7 +4,7 @@
 ## Notes-esES: Corrección ortográfica del español (y jerga del juego) para Chat-Translator, antes de traducir, y revisión gramatical del español traducido del inglés.
 ## Notes-esMX: Corrección ortográfica del español (y jerga del juego) para Chat-Translator, antes de traducir, y revisión gramatical del español traducido del inglés.
 ## Notes-ptBR: Correção ortográfica do espanhol (e gírias do jogo) para o Chat-Translator, antes de traduzir, e revisão gramatical do espanhol traduzido do inglês.
-## Version: 0.2.0
+## Version: 0.2.1
 ## Dependencies: ChatTranslator
 ## SavedVariables: ChatTranslatorSpellESDB
 ## IconTexture: Interface\AddOns\Chat-Translator-Spelling-Correction-ES\Media\logo

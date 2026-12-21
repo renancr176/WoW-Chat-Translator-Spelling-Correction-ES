@@ -75,7 +75,7 @@ Turn it off with `/ctes revision`.
 
 ## Reliability
 
-- **82 tests**, including sentences that must come out exactly as they did without the addon, and a check that no entry repeats one Chat-Translator already has.
+- **84 tests**, including sentences that must come out exactly as they did without the addon, and a check that no entry repeats one Chat-Translator already has.
 - **Grammar review:** of 19,770 English sentences from the Chat-Translator packs, 342 translations were changed (161 only by adding ¿ or ¡), all reviewed. Of 8,169 correct Spanish sentences in the es pack, none was changed.
 - **Stress test:** 2,000 random typos in common chat words, run with 3 different seeds. About **91% fixed correctly, 1–2% fixed to a different word, 7% left as typed**.
 - **Chat corpus:** of 54 chat sentences that were not used to write the rules, 25 changed, all for the better, and none got worse.
@@ -154,7 +154,7 @@ Os exemplos estão nas [tabelas da seção em inglês](#what-it-does). Resumo:
 - **Siglas para quem lê em espanhol:** cerca de 40 siglas ganham explicação ("HC" → "HC (heroico)"). Desliga com `/ctes siglas`.
 - **Revisão do espanhol que chega do inglês:** concordância ("dos espada" → "dos espadas", "los bichos están muy fuerte" → "fuertes"), ordem ("deberías no" → "no deberías", "dónde el vendedor está" → "dónde está el vendedor"), "unirse nuestro grupo" → "unirte a nuestro grupo", "matar el jefe" → "matar al jefe", "van a invitación tú" → "van a invitarte" e os sinais ¿ ¡. Desliga com `/ctes revision`.
 
-**Confiabilidade:** 82 testes. A revisão mudou 342 de 19.770 traduções do inglês (161 só com ¿ ou ¡) e nenhuma de 8.169 frases em espanhol correto. No teste de estresse, cerca de 91% dos erros de digitação são corrigidos certo, 1–2% viram outra palavra e 7% ficam como foram digitados. Em 54 frases de chat que não foram usadas para criar as regras, 25 mudaram, todas para melhor, e nenhuma piorou.
+**Confiabilidade:** 84 testes. A revisão mudou 342 de 19.770 traduções do inglês (161 só com ¿ ou ¡) e nenhuma de 8.169 frases em espanhol correto. No teste de estresse, cerca de 91% dos erros de digitação são corrigidos certo, 1–2% viram outra palavra e 7% ficam como foram digitados. Em 54 frases de chat que não foram usadas para criar as regras, 25 mudaram, todas para melhor, e nenhuma piorou.
 
 **Instalação:** precisa do **Chat-Translator** e do pacote **ChatTranslator_esES**. Pelo app do CurseForge, ou copiando a pasta `Chat-Translator-Spelling-Correction-ES` para `World of Warcraft\<versão>\Interface\AddOns\`. Funciona melhor junto com o **Chat-Translator - Output Grammar Correction**.
 
@@ -181,7 +181,7 @@ Ejemplos con la traducción real antes y después en las [tablas de la sección 
 
 ### Fiabilidad
 
-- **82 pruebas**, incluidas frases que deben salir igual que sin el addon.
+- **84 pruebas**, incluidas frases que deben salir igual que sin el addon.
 - **Revisión:** de 19.770 frases en inglés de los paquetes de Chat-Translator cambió 342 traducciones (161 solo con ¿ o ¡), todas revisadas; de 8.169 frases en español correcto del paquete, ninguna.
 - **Prueba de estrés:** 2.000 errores de tecleo aleatorios. Cerca del **91 % se corrige bien, el 1–2 % se cambia por otra palabra y el 7 % queda como se escribió**.
 - **Corpus de chat:** de 54 frases que no se usaron para escribir las reglas, cambiaron 25, todas a mejor, y ninguna empeoró.

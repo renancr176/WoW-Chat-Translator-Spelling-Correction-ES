@@ -13,7 +13,7 @@ Este complemento:
 - **Família.** Os três projetos ficam em pastas irmãs no Desktop e cada um tem o próprio CLAUDE.md:
   - `Chat-Translator-Spelling-Correction-PT-BR`, o projeto irmão de onde `Spell.lua` foi adaptado
   - `Chat-Translator-Spelling-Correction-ES` (este)
-  - `Chat-Translator-Output-Grammar-Correction`, que corrige o inglês de saída e envolve por último. Por isso ele corrige o inglês final de es→en.
+  - `Chat-Translator-Output-Grammar-Correction`, que corrige o inglês de saída e envolve por último. Por isso ele corrige o inglês final de es→en. Desde a versão 0.3.0 ele também corrige a ortografia do inglês recebido **antes** de en→es: a `Revision.lua` deste projeto recebe a tradução do texto já corrigido.
 
 Uma melhoria genérica feita aqui (por exemplo, no `Spell.Correct`) normalmente vale também para o PT-BR, e vice-versa. Pergunte ao usuário se deve portar.
 
@@ -74,7 +74,7 @@ Use Python 3 + `pip install lupa` (LuaJIT, com a semântica do Lua 5.1) e rode t
 
 ```
 python tests/runlua.py tests/compat.lua   ../ChatTranslator-0.9.5 .           # compatibilidade
-python tests/runlua.py tests/test.lua     ../ChatTranslator-0.9.5 . [show]    # 82 ok, 0 fallos
+python tests/runlua.py tests/test.lua     ../ChatTranslator-0.9.5 . [show]    # 84 ok, 0 fallos
 python tests/runlua.py tests/stress.lua   ../ChatTranslator-0.9.5 . x <seed>  # ~92% bien, ~1% mal, ~7% igual (seeds 42, 7, 2026)
 python tests/runlua.py tests/corpus.lua   ../ChatTranslator-0.9.5 .           # 54 frases nunca vistas: 25 mudam, nenhuma piora
 python tests/runlua.py tests/revision.lua ../ChatTranslator-0.9.5 . limpo     # espanhol correto do pacote: 8.169 frases, 0 mudam

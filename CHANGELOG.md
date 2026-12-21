@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.1
+
+**English**
+- Grammar review fix: "el ayuda" → "la ayuda". The rule that keeps "el agua" / "el arma" (feminine nouns starting with a stressed "a") now uses a list, so it no longer blocks "la ayuda", "la arena" and other feminine words starting with "a".
+
+**Español**
+- Corrección de la revisión gramatical: "el ayuda" → "la ayuda". La regla que mantiene "el agua" / "el arma" (sustantivos femeninos que empiezan por "a" tónica) ahora usa una lista, así que ya no bloquea "la ayuda", "la arena" y otras palabras femeninas que empiezan por "a".
+
 ## 0.2.0
 
 **English**

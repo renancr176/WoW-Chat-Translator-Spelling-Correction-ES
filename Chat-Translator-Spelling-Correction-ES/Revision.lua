@@ -46,7 +46,7 @@ local BEFORE_PRON = set("me te se nos le les no si ya lo")
 local EXTRA_GENDER = {
   espada = "f|espadas", raza = "f|razas", quest = "f|quests", raid = "f|raids", party = "f|partys",
   build = "f|builds", key = "f|keys", run = "f|runs", spec = "f|specs", tank = "m|tanks", healer = "m|healers",
-  boss = "m|bosses", dps = "x|dps", elite = "x|elites", gente = "f|-",
+  boss = "m|bosses", dps = "x|dps", elite = "x|elites", gente = "f|-", ayuda = "f|ayudas",
 }
 -- adjetivos invariables en género que faltan en la tabla del paquete
 local EXTRA_ADJ = {}
@@ -233,7 +233,11 @@ local function isInfinitive(w)
 end
 
 -- "el agua", "un arma": femenino con a tónica lleva "el"/"un"
-local function stressedA(w) return find(w, "^h?[aá]") ~= nil end
+-- (só os que têm a tônica no "a" inicial: "la ayuda", "la arena" continuam com "la")
+local STRESSED_A = set([[
+agua alma arma ala área águila aula ave asa ancla arca arpa hacha hambre habla haba hada hampa ama asma
+]])
+local function stressedA(w) return STRESSED_A[w] == true end
 
 ---------------------------------------------------------------------------------------------------
 -- Reglas
